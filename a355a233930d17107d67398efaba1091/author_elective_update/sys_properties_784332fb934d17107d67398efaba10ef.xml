@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="DELETE">
+        <choices/>
+        <description/>
+        <ignore_cache>true</ignore_cache>
+        <is_private>true</is_private>
+        <name>x_2315923_snow_rag.min_score</name>
+        <read_roles/>
+        <suffix>min_score</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:06:52</sys_created_on>
+        <sys_id>784332fb934d17107d67398efaba10ef</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2315923_snow_rag.min_score</sys_name>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_update_name>sys_properties_784332fb934d17107d67398efaba10ef</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:06:52</sys_updated_on>
+        <type>string</type>
+        <value>0.5</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="DELETE" query="documentkey=784332fb934d17107d67398efaba10ef"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="snow_rag">a355a233930d17107d67398efaba1091</application>
+        <file_path/>
+        <instance_id>9a6acd06fb2857d80c92f633beefdcb6</instance_id>
+        <instance_name>dev483620</instance_name>
+        <merge_base/>
+        <name>sys_properties_784332fb934d17107d67398efaba10ef</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties"><sys_properties action="INSERT_OR_UPDATE"><choices/><description/><ignore_cache>true</ignore_cache><is_private>true</is_private><name>x_2315923_snow_rag.min_score</name><read_roles/><suffix>min_score</suffix><sys_class_name>sys_properties</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-16 07:06:52</sys_created_on><sys_id>784332fb934d17107d67398efaba10ef</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_2315923_snow_rag.min_score</sys_name><sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package><sys_policy/><sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope><sys_update_name>sys_properties_784332fb934d17107d67398efaba10ef</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-16 07:06:52</sys_updated_on><type>string</type><value>0.5</value><write_roles/></sys_properties><sys_translated_text action="delete_multiple" query="documentkey=784332fb934d17107d67398efaba10ef"/></record_update>]]></payload>
+        <payload_hash>1732374183</payload_hash>
+        <record_name>x_2315923_snow_rag.min_score</record_name>
+        <reverted_from/>
+        <source>7d4662b3930d17107d67398efaba1022</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:06:53</sys_created_on>
+        <sys_id>4453b2fb934d17107d67398efaba1068</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a27dace7e80000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:06:53</sys_updated_on>
+        <type>System Property</type>
+        <update_guid>0453b2fb694d1710e46edc9fdedeed67</update_guid>
+        <update_guid_history>0453b2fb694d1710e46edc9fdedeed67:1732374183</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 06:28:19</sys_created_on>
+        <sys_db_object display_value="" name="sys_properties">sys_properties</sys_db_object>
+        <sys_id>0ba80fcd63d8467897b4ab4534032259</sys_id>
+        <sys_metadata>784332fb934d17107d67398efaba10ef</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2315923_snow_rag.min_score</sys_name>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_scope_delete display_value="">5167d06af0e34be2a16140143c73f7c1</sys_scope_delete>
+        <sys_update_name>sys_properties_784332fb934d17107d67398efaba10ef</sys_update_name>
+        <sys_update_version display_value="sys_properties_784332fb934d17107d67398efaba10ef">4453b2fb934d17107d67398efaba1068</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 06:28:19</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

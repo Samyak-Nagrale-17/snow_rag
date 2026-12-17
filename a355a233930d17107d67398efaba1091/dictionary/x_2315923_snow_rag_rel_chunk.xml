@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="2b51732c958947a38fa9a12e0da50a84" label="RI Release Chunk" name="x_2315923_snow_rag_rel_chunk" type="collection">
+        <element label="Release" max_length="100" name="release" type="string"/>
+        <element label="Embedding" max_length="4000" name="embedding" type="string"/>
+        <element label="Change Type" max_length="40" name="change_type" type="string"/>
+        <element label="Source URL" max_length="1000" name="source_url" type="url"/>
+        <element label="Doc Name" max_length="200" name="doc_name" type="string"/>
+        <element display="true" label="Title" max_length="300" name="title" type="string"/>
+        <element label="Content" max_length="4000" name="content" type="string"/>
+        <element label="Module" max_length="200" name="module" type="string"/>
+        <element label="Page" name="page" type="integer"/>
+        <element label="Version" max_length="100" name="version" type="string"/>
+    </element>
+</database>

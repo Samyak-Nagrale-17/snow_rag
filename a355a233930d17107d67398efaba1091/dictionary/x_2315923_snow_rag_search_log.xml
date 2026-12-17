@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="85f2a9930ece48feab2029dc75844533" label="RI Search Log" name="x_2315923_snow_rag_search_log" type="collection">
+        <element label="Status" max_length="40" name="status" type="string"/>
+        <element label="User" name="user" reference="sys_user" type="reference"/>
+        <element label="Query" max_length="200" name="query" type="string"/>
+        <element label="Response" max_length="8000" name="response" type="string"/>
+        <element label="Result Count" name="result_count" type="integer"/>
+        <index name="index">
+            <element name="user"/>
+        </index>
+    </element>
+</database>

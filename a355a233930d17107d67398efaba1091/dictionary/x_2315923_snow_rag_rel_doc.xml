@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="b1aebc2194054782bf0b71874bc53713" label="RI Release Doc" name="x_2315923_snow_rag_rel_doc" type="collection">
+        <element label="Source URL" max_length="1000" name="source_url" type="url"/>
+        <element label="Version" max_length="100" name="version" type="string"/>
+        <element label="Release" max_length="100" name="release" type="string"/>
+    </element>
+</database>

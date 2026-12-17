@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="bc2cdf7b938157107d67398efaba10cf" extends="sys_import_set_row" label="SNOW_RAG_CHUNKS_STAGE" max_length="40" name="x_2315923_snow_rag_snow_rag_chunks_stage" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=content" label="content" max_length="1021" name="u_content" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=doc_name" label="doc_name" max_length="40" name="u_doc_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=title" label="title" max_length="40" name="u_title" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=page" label="page" max_length="40" name="u_page" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=embedding" label="embedding" max_length="1920" name="u_embedding" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=ï»¿release" label="ï»¿release" max_length="40" name="u_rplcd_n_ascii_1357799880" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=source_url" label="source_url" max_length="87" name="u_source_url" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=version" label="version" max_length="40" name="u_version" type="string"/>
+    </element>
+</database>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module">
+    <sys_app_module action="DELETE">
+        <active>true</active>
+        <application display_value="System Import Sets">import_sets</application>
+        <assessment/>
+        <device_type/>
+        <filter/>
+        <hint/>
+        <homepage/>
+        <image/>
+        <karuna_route/>
+        <link_type>LIST</link_type>
+        <map_page/>
+        <mobile_title>SNOW_RAG_CHUNKS_STAGE</mobile_title>
+        <mobile_view_name>Mobile</mobile_view_name>
+        <name>x_2315923_snow_rag_snow_rag_chunks_stage</name>
+        <order>1100</order>
+        <override_menu_roles>false</override_menu_roles>
+        <query/>
+        <report/>
+        <require_confirmation>true</require_confirmation>
+        <roles/>
+        <route/>
+        <screen/>
+        <sys_class_name>sys_app_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 06:25:43</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>55e9a27b930d17107d67398efaba10d8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SNOW_RAG_CHUNKS_STAGE</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_update_name>sys_app_module_55e9a27b930d17107d67398efaba10d8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 06:25:43</sys_updated_on>
+        <timeline_page/>
+        <title>SNOW_RAG_CHUNKS_STAGE</title>
+        <uncancelable>false</uncancelable>
+        <ux_list/>
+        <view_name/>
+        <window_name/>
+    </sys_app_module>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="snow_rag">a355a233930d17107d67398efaba1091</application>
+        <file_path/>
+        <instance_id>9a6acd06fb2857d80c92f633beefdcb6</instance_id>
+        <instance_name>dev483620</instance_name>
+        <merge_base/>
+        <name>sys_app_module_55e9a27b930d17107d67398efaba10d8</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_app_module"><sys_app_module action="INSERT_OR_UPDATE"><active>true</active><application display_value="System Import Sets">import_sets</application><assessment/><device_type/><filter/><hint/><homepage/><image/><karuna_route/><link_type>LIST</link_type><map_page/><mobile_title>SNOW_RAG_CHUNKS_STAGE</mobile_title><mobile_view_name>Mobile</mobile_view_name><name>x_2315923_snow_rag_snow_rag_chunks_stage</name><order>1100</order><override_menu_roles>false</override_menu_roles><query/><report/><require_confirmation>true</require_confirmation><roles/><route/><screen/><sys_class_name>sys_app_module</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-16 06:25:43</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>55e9a27b930d17107d67398efaba10d8</sys_id><sys_mod_count>0</sys_mod_count><sys_name>SNOW_RAG_CHUNKS_STAGE</sys_name><sys_overrides/><sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package><sys_policy/><sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope><sys_update_name>sys_app_module_55e9a27b930d17107d67398efaba10d8</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-16 06:25:43</sys_updated_on><timeline_page/><title>SNOW_RAG_CHUNKS_STAGE</title><uncancelable>false</uncancelable><ux_list/><view_name/><window_name/></sys_app_module></record_update>]]></payload>
+        <payload_hash>1619313957</payload_hash>
+        <record_name>SNOW_RAG_CHUNKS_STAGE</record_name>
+        <reverted_from/>
+        <source>7d4662b3930d17107d67398efaba1022</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 06:25:43</sys_created_on>
+        <sys_id>59e9a27b930d17107d67398efaba10df</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a27d87398a0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 06:25:43</sys_updated_on>
+        <type>Module</type>
+        <update_guid>19e9a27bcd0d1710caa05e11376c38de</update_guid>
+        <update_guid_history>19e9a27bcd0d1710caa05e11376c38de:1619313957</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="SNOW_RAG_CHUNKS_STAGE">ee0b9bb7938157107d67398efaba10a7</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 10:00:27</sys_created_on>
+        <sys_db_object display_value="" name="sys_app_module">sys_app_module</sys_db_object>
+        <sys_id>25c9cd98d8844b9fb18be92f71db24b9</sys_id>
+        <sys_metadata>55e9a27b930d17107d67398efaba10d8</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>SNOW_RAG_CHUNKS_STAGE</sys_name>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_scope_delete display_value="">5167d06af0e34be2a16140143c73f7c1</sys_scope_delete>
+        <sys_update_name>sys_app_module_55e9a27b930d17107d67398efaba10d8</sys_update_name>
+        <sys_update_version display_value="sys_app_module_55e9a27b930d17107d67398efaba10d8">59e9a27b930d17107d67398efaba10df</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 10:00:27</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

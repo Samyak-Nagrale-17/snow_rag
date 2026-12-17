@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="DELETE">
+        <choices/>
+        <description/>
+        <ignore_cache>true</ignore_cache>
+        <is_private>true</is_private>
+        <name>x_2315923_snow_rag.gemini.gen_model</name>
+        <read_roles/>
+        <suffix>gemini.gen_model</suffix>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:05:39</sys_created_on>
+        <sys_id>3392be7b934d17107d67398efaba1022</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2315923_snow_rag.gemini.gen_model</sys_name>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_update_name>sys_properties_3392be7b934d17107d67398efaba1022</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:05:39</sys_updated_on>
+        <type>string</type>
+        <value>gemini-4-hydrogen</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="DELETE" query="documentkey=3392be7b934d17107d67398efaba1022"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="snow_rag">a355a233930d17107d67398efaba1091</application>
+        <file_path/>
+        <instance_id>9a6acd06fb2857d80c92f633beefdcb6</instance_id>
+        <instance_name>dev483620</instance_name>
+        <merge_base/>
+        <name>sys_properties_3392be7b934d17107d67398efaba1022</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties"><sys_properties action="INSERT_OR_UPDATE"><choices/><description/><ignore_cache>true</ignore_cache><is_private>true</is_private><name>x_2315923_snow_rag.gemini.gen_model</name><read_roles/><suffix>gemini.gen_model</suffix><sys_class_name>sys_properties</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-16 07:05:39</sys_created_on><sys_id>3392be7b934d17107d67398efaba1022</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_2315923_snow_rag.gemini.gen_model</sys_name><sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package><sys_policy/><sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope><sys_update_name>sys_properties_3392be7b934d17107d67398efaba1022</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-16 07:05:39</sys_updated_on><type>string</type><value>gemini-4-hydrogen</value><write_roles/></sys_properties><sys_translated_text action="delete_multiple" query="documentkey=3392be7b934d17107d67398efaba1022"/></record_update>]]></payload>
+        <payload_hash>-1864035883</payload_hash>
+        <record_name>x_2315923_snow_rag.gemini.gen_model</record_name>
+        <reverted_from/>
+        <source>7d4662b3930d17107d67398efaba1022</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 07:05:39</sys_created_on>
+        <sys_id>8203babb934d17107d67398efaba1086</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a27dabc7240000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 07:05:39</sys_updated_on>
+        <type>System Property</type>
+        <update_guid>4203babb6e4d1710cc03e4bd064a0385</update_guid>
+        <update_guid_history>4203babb6e4d1710cc03e4bd064a0385:-1864035883</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 06:28:08</sys_created_on>
+        <sys_db_object display_value="" name="sys_properties">sys_properties</sys_db_object>
+        <sys_id>addd6188bf794fe28a11b1e504e577e4</sys_id>
+        <sys_metadata>3392be7b934d17107d67398efaba1022</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2315923_snow_rag.gemini.gen_model</sys_name>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_scope_delete display_value="">5167d06af0e34be2a16140143c73f7c1</sys_scope_delete>
+        <sys_update_name>sys_properties_3392be7b934d17107d67398efaba1022</sys_update_name>
+        <sys_update_version display_value="sys_properties_3392be7b934d17107d67398efaba1022">8203babb934d17107d67398efaba1086</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 06:28:08</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

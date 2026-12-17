@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>User role for Release Intelligence RAG application</description>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>jueeU4WkFU4D98qJjc4q425UWJGr92Fhyqi0Y1vces4=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_2315923_snow_rag.ri_user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>ri_user</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 06:09:51</sys_created_on>
+        <sys_id>5516189560d84ba480b55b697e25d6bb</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2315923_snow_rag.ri_user</sys_name>
+        <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
+        <sys_update_name>sys_user_role_5516189560d84ba480b55b697e25d6bb</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 06:09:51</sys_updated_on>
+    </sys_user_role>
+</record_update>
