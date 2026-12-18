@@ -1,80 +1,200 @@
 <?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_page">
     <sys_ui_page action="INSERT_OR_UPDATE">
         <category>general</category>
-        <client_script><![CDATA[function el(tag, text, style) {
+        <client_script><![CDATA[function el(tag, text, cls) {
   var e = document.createElement(tag);
   if (text) e.textContent = text;
-  if (style) e.style.cssText = style;
+  if (cls) e.className = cls;
   return e;
 }
-function field(parent, label, value) {
+
+function field(parent, label, value, extraCls) {
   if (!value) return;
-  var d = el('div', '', 'margin:8px 0');
-  d.appendChild(el('b', label + ': '));
-  d.appendChild(document.createTextNode(value));
+  var d = el('div', '', 'ri-field' + (extraCls ? ' ' + extraCls : ''));
+  d.appendChild(el('div', label, 'ri-label'));
+  var notDoc = String(value).toLowerCase() === 'not documented';
+  d.appendChild(el('div', String(value), 'ri-value' + (notDoc ? ' ri-muted' : '')));
   parent.appendChild(d);
 }
+
 function render(r) {
   var out = document.getElementById('out');
   out.textContent = '';
-  if (r.error) { out.appendChild(el('div', r.error, 'color:#b00020')); return; }
+  if (r.error) { out.appendChild(el('div', r.error, 'ri-error')); return; }
 
-  var card = el('div', '', 'border:1px solid #ccc;border-radius:8px;padding:14px');
-  field(card, 'Search Term', r.search_term);
-  field(card, 'Release Information', r.release_information);
-  field(card, 'Change Description', r.change_description);
-  field(card, 'Reason for Change', r.reason_for_change);
-  field(card, 'New Navigation Path', r.new_navigation_path);
-  field(card, 'Alternative Solution', r.alternative_solution);
-  field(card, 'Instance Findings', r.instance_findings);
-  field(card, 'Confidence', r.confidence);
+  var card = el('div', '', 'ri-card');
+  var head = el('div', '', 'ri-card-head');
+  var left = el('div');
+  left.appendChild(el('div', 'Search term', 'ri-term-label'));
+  left.appendChild(el('div', r.search_term || '', 'ri-term'));
+  head.appendChild(left);
+  if (r.confidence) {
+    var conf = String(r.confidence).toLowerCase();
+    head.appendChild(el('span', 'Confidence: ' + conf, 'ri-badge ri-' + conf));
+  }
+  card.appendChild(head);
+
+  var body = el('div', '', 'ri-body');
+  field(body, 'Release Information', r.release_information);
+  field(body, 'Change Description', r.change_description);
+  field(body, 'Reason for Change', r.reason_for_change);
+  field(body, 'New Navigation Path', r.new_navigation_path, 'ri-highlight');
+  field(body, 'Alternative Solution', r.alternative_solution);
+  field(body, 'Instance Findings', r.instance_findings);
+  card.appendChild(body);
   out.appendChild(card);
 
   if (r.sources && r.sources.length) {
-    out.appendChild(el('h4', 'Sources'));
+    var sec = el('div', '', 'ri-section');
+    sec.appendChild(el('h4', 'Sources'));
     r.sources.forEach(function (s) {
-      var d = el('div', '', 'margin:4px 0');
-      d.appendChild(document.createTextNode(s.release + ' | ' + s.doc + ' | page ' + s.page + ' | '));
+      var row = el('div', '', 'ri-src');
+      row.appendChild(el('span', s.release + ' | ' + s.doc + ' | page ' + s.page));
       if (s.url) {
         var a = el('a', 'Official release notes');
         a.href = s.url; a.target = '_blank'; a.rel = 'noopener';
-        d.appendChild(a);
+        row.appendChild(a);
       }
-      out.appendChild(d);
+      sec.appendChild(row);
     });
+    out.appendChild(sec);
   }
+
   if (r.diagnostics && r.diagnostics.length) {
-    out.appendChild(el('h4', 'Live instance checks'));
-    r.diagnostics.forEach(function (x) { out.appendChild(el('div', '• ' + x, 'margin:3px 0;color:#444')); });
+    var sec2 = el('div', '', 'ri-section');
+    var det = el('details', '', 'ri-details');
+    det.appendChild(el('summary', 'Live instance checks (' + r.diagnostics.length + ')'));
+    r.diagnostics.forEach(function (x) { det.appendChild(el('div', '• ' + x, 'ri-diag')); });
+    sec2.appendChild(det);
+    out.appendChild(sec2);
   }
 }
+
+function setBusy(busy) {
+  document.getElementById('go').disabled = busy;
+}
+
 function run() {
   var q = document.getElementById('q').value.trim();
   if (!q) return;
-  document.getElementById('out').textContent = 'Analyzing release notes…';
+  var out = document.getElementById('out');
+  out.textContent = '';
+  var loading = el('div', '', 'ri-loading');
+  loading.appendChild(el('span', '', 'ri-spinner'));
+  loading.appendChild(el('span', 'Analyzing release notes…'));
+  out.appendChild(loading);
+  setBusy(true);
+
   var ga = new GlideAjax('ReleaseIntelligenceAjax');
   ga.addParam('sysparm_name', 'search');
   ga.addParam('sysparm_query', q);
   ga.getXMLAnswer(function (a) {
+    setBusy(false);
     try { render(JSON.parse(a)); }
-    catch (e) { document.getElementById('out').textContent = 'Unexpected response from server.'; }
+    catch (e) {
+      out.textContent = '';
+      out.appendChild(el('div', 'Unexpected response from server.', 'ri-error'));
+    }
   });
 }
+
 addLoadEvent(function () {
   document.getElementById('go').onclick = run;
   document.getElementById('q').onkeydown = function (e) { if (e.key === 'Enter') run(); };
+
+  var chips = document.querySelectorAll('.ri-chip');
+  for (var i = 0; i < chips.length; i++) {
+    chips[i].onclick = function () {
+      document.getElementById('q').value = this.textContent;
+      run();
+    };
+  }
+
   var m = location.search.match(/sysparm_q=([^&]+)/);
   if (m) { document.getElementById('q').value = decodeURIComponent(m[1]); run(); }
 });]]></client_script>
         <description/>
         <direct>false</direct>
         <endpoint>x_2315923_snow_rag_ri_search.do</endpoint>
-        <html><![CDATA[<div style="max-width:860px;margin:24px auto;font-family:sans-serif">
-  <h2>Release Intelligence</h2>
-  <p style="color:#666">Search for a module or feature that is missing, renamed, or moved in your release.</p>
-  <input id="q" type="text" placeholder="e.g. Problem Management" style="width:70%;padding:8px"/>
-  <button id="go" style="padding:8px 14px">Search with AI</button>
-  <div id="out" style="margin-top:20px"></div>
+        <html><![CDATA[<style>
+  .ri-wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 48px;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1f2937; }
+  .ri-hero { background: linear-gradient(135deg, #0b3d2e 0%, #1b6b4f 100%); color: #fff;
+    border-radius: 14px; padding: 28px 28px 24px; box-shadow: 0 6px 20px rgba(11,61,46,.25); }
+  .ri-hero h2 { margin: 0 0 6px; font-size: 26px; font-weight: 700; letter-spacing: .2px; color: #fff; }
+  .ri-hero p { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: #d6efe5; }
+  .ri-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ri-bar input { flex: 1 1 320px; padding: 13px 16px; font-size: 15px; border: 2px solid transparent;
+    border-radius: 10px; outline: none; background: #fff; color: #111827; box-sizing: border-box; }
+  .ri-bar input:focus { border-color: #81e6b8; box-shadow: 0 0 0 3px rgba(129,230,184,.35); }
+  .ri-bar button { padding: 13px 24px; font-size: 15px; font-weight: 600; color: #0b3d2e; background: #81e6b8;
+    border: 0; border-radius: 10px; cursor: pointer; transition: background .15s, transform .05s; }
+  .ri-bar button:hover { background: #a3f0cd; }
+  .ri-bar button:active { transform: translateY(1px); }
+  .ri-bar button:disabled { opacity: .6; cursor: not-allowed; }
+  .ri-chips { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ri-chips span.ri-hint { font-size: 12px; color: #b5e2d0; margin-right: 2px; }
+  .ri-chip { font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.28); }
+  .ri-chip:hover { background: rgba(255,255,255,.26); }
+
+  #out { margin-top: 24px; }
+  .ri-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  .ri-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 16px 20px; background: #f3f8f5; border-bottom: 1px solid #e5e7eb; }
+  .ri-term-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: #6b7280; }
+  .ri-term { font-size: 19px; font-weight: 700; color: #0b3d2e; }
+  .ri-badge { font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+  .ri-high { background: #d1fae5; color: #065f46; }
+  .ri-medium { background: #fef3c7; color: #92400e; }
+  .ri-low, .ri-none { background: #fee2e2; color: #991b1b; }
+  .ri-body { padding: 8px 20px 18px; }
+  .ri-field { padding: 14px 0; border-bottom: 1px solid #f0f0f0; }
+  .ri-field:last-child { border-bottom: 0; }
+  .ri-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: #6b7280;
+    font-weight: 600; margin-bottom: 5px; }
+  .ri-value { font-size: 14.5px; line-height: 1.6; color: #1f2937; white-space: pre-wrap; }
+  .ri-muted { color: #9ca3af; font-style: italic; }
+  .ri-highlight { background: #ecfdf5; border-left: 4px solid #1b6b4f; border-radius: 6px;
+    padding: 12px 14px; margin: 10px 0; border-bottom: 0; }
+  .ri-section { margin-top: 22px; }
+  .ri-section h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .8px; color: #374151; }
+  .ri-src { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px;
+    font-size: 13px; color: #374151; }
+  .ri-src a { color: #1b6b4f; font-weight: 600; text-decoration: none; }
+  .ri-src a:hover { text-decoration: underline; }
+  .ri-details { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px 14px; }
+  .ri-details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: #374151; }
+  .ri-details div.ri-diag { font-size: 13px; color: #4b5563; line-height: 1.55; margin-top: 8px; }
+  .ri-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 10px;
+    padding: 14px 16px; font-size: 14px; }
+  .ri-loading { display: flex; align-items: center; gap: 12px; color: #4b5563; font-size: 14px;
+    padding: 20px; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; }
+  .ri-spinner { width: 20px; height: 20px; border: 3px solid #d1d5db; border-top-color: #1b6b4f;
+    border-radius: 50%; animation: ri-spin .8s linear infinite; }
+  @keyframes ri-spin { to { transform: rotate(360deg); } }
+  .ri-foot { margin-top: 26px; font-size: 12px; color: #9ca3af; text-align: center; }
+</style>
+
+<div class="ri-wrap">
+  <div class="ri-hero">
+    <h2>Release Intelligence</h2>
+    <p>Search for a module or feature that is missing, renamed, or moved in your release. Answers are grounded in the indexed release notes and checked against this instance.</p>
+    <div class="ri-bar">
+      <input id="q" type="text" placeholder="e.g. Problem Management" autocomplete="off"/>
+      <button id="go">Search with AI</button>
+    </div>
+    <div class="ri-chips">
+      <span class="ri-hint">Try:</span>
+      <button type="button" class="ri-chip">Problem Management</button>
+      <button type="button" class="ri-chip">Change Management</button>
+      <button type="button" class="ri-chip">Incident Management</button>
+    </div>
+  </div>
+
+  <div id="out"></div>
 </div>]]></html>
         <name>ri_search</name>
         <processing_script/>
@@ -82,13 +202,13 @@ addLoadEvent(function () {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-16 09:48:50</sys_created_on>
         <sys_id>bfa79bff934157107d67398efaba1021</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>ri_search</sys_name>
         <sys_package display_value="snow_rag" source="x_2315923_snow_rag">a355a233930d17107d67398efaba1091</sys_package>
         <sys_policy/>
         <sys_scope display_value="snow_rag">a355a233930d17107d67398efaba1091</sys_scope>
         <sys_update_name>sys_ui_page_bfa79bff934157107d67398efaba1021</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-16 11:06:53</sys_updated_on>
+        <sys_updated_on>2026-12-17 12:08:40</sys_updated_on>
     </sys_ui_page>
 </record_update>
